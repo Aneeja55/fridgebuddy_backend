@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/notifications")
-@CrossOrigin(origins = "http://localhost:3000")
 public class NotificationController {
 
     private final NotificationService notificationService;
@@ -42,10 +41,10 @@ public class NotificationController {
     }
 
     // ✅ Mark all notifications as seen
-    @PutMapping("/{userId}/seen")
-    public ResponseEntity<String> markAllSeen(@PathVariable Long userId) {
-        notificationService.markAllSeen(userId);
-        return ResponseEntity.ok("All notifications marked as seen.");
+    @PutMapping("/{notificationId}/seen")
+    public ResponseEntity<?> markSeen(@PathVariable Long notificationId) {
+        notificationService.markAsSeen(notificationId);
+        return ResponseEntity.ok("Notification marked as seen.");
     }
 
     private NotificationResponse map(Notification n) {

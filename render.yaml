@@ -1,15 +1,20 @@
 services:
   - type: web
     name: fridgebuddy-backend
-    env: docker
+    runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
     envVars:
       - key: SPRING_DATASOURCE_URL
-        value: jdbc:mysql://<your-db-host>:3306/fridge_buddy?useSSL=false&serverTimezone=UTC
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        value: <your_db_username>
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
-        value: <your_db_password>
+        sync: false
       - key: SPRING_JPA_HIBERNATE_DDL_AUTO
         value: update
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        sync: false

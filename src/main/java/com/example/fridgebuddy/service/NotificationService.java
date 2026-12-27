@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Service
@@ -40,6 +41,14 @@ public class NotificationService {
         repository.saveAll(notifications);
     }
 
+    public void markAsSeen(Long notificationId) {
+    Notification notification = repository.findById(notificationId)
+            .orElseThrow(() -> new RuntimeException("Notification not found"));
+
+    notification.setSeen(true);
+    repository.save(notification);
+}
+
     // ✅ Delete notification when ingredient is deleted
     public void deleteByIngredient(Long ingredientId) {
         repository.deleteByIngredientId(ingredientId);
@@ -58,7 +67,7 @@ public class NotificationService {
             if (ingredient.getExpiryDate() == null) continue;
 
             LocalDate expiryDate = ingredient.getExpiryDate();
-            long daysUntilExpiry = today.until(expiryDate).getDays();
+            long daysUntilExpiry = ChronoUnit.DAYS.between(today, expiryDate);
 
             // 🔸 Expired items
             if (expiryDate.isBefore(today)) {
