@@ -13,14 +13,14 @@ import java.util.List;
 @Configuration
 public class WebConfig {
 
-    @Value("${app.cors.allowed-origins:http://localhost:3000}")
+    @Value("${app.cors.allowed-origins:http://localhost:3000,https://fridgebuddy-frontend.vercel.app}")
     private String allowedOrigins;
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         List<String> origins = Arrays.stream(allowedOrigins.split(","))
                 .map(String::trim)
-                .map(origin -> origin.replaceAll("/+$", ""))
+                .map(origin -> origin.replaceFirst("^(https?://[^/]+).*$", "$1"))
                 .filter(origin -> !origin.isEmpty())
                 .toList();
 
